@@ -1,9 +1,8 @@
 {
-  "name": "NARA — Personal AI Agent",
+  "name": "NARA AI",
   "short_name": "NARA",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#0b1220",
-  "theme_color": "#101827",
-  "description": "Asisten pribadi dan pengelola tugas lokal."
+  "theme_color": "#101827"
 }

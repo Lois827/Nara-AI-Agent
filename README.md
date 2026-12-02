@@ -1,24 +1,16 @@
-# NARA — Personal AI Agent (versi 0.1)
+# NARA AI v0.2
 
-## Isi
-- `index.html`: aplikasi utama responsif untuk HP dan desktop.
-- `manifest.webmanifest`: metadata PWA agar bisa dipasang dari browser.
-- `sw.js`: cache dasar agar aplikasi bisa dibuka offline setelah kunjungan pertama.
+Versi ini memakai WebLLM dan model Qwen2.5-0.5B-Instruct di browser melalui WebGPU. Ini model bahasa sungguhan, bukan jawaban aturan if/else, tetapi bukan ChatGPT dan kemampuannya lebih terbatas.
 
-## Cara mencoba
-1. Ekstrak ZIP.
-2. Buka `index.html` di browser untuk uji coba dasar.
-3. Untuk memasang sebagai PWA dan dukungan offline, unggah ketiga file ke hosting HTTPS, misalnya GitHub Pages.
-4. Buka alamat HTTPS tersebut melalui Chrome Android, lalu pilih menu browser → Tambahkan ke layar utama / Install app.
+## Hosting
+Unggah `index.html`, `manifest.webmanifest`, dan `sw.js` ke repositori GitHub, aktifkan GitHub Pages, lalu buka URL HTTPS di Chrome Android. Tekan **Muat otak AI** dan tunggu model selesai diunduh.
 
-## Fitur versi 0.1
-- Antarmuka percakapan lokal.
-- Perencana sederhana berbasis aturan.
-- Daftar tugas.
-- Memori/catatan lokal.
-- Pengaturan nama dan gaya komunikasi.
-- Ekspor cadangan JSON.
-- Input suara jika browser mendukung Speech Recognition.
-
-## Batasan yang harus diketahui
-Versi ini BELUM setara ChatGPT dan BELUM menggunakan model bahasa besar. Ia tidak melakukan pencarian web, membuat gambar, atau mengoperasikan aplikasi lain. Untuk kemampuan tersebut perlu integrasi model AI/API atau model lokal yang kompatibel; layanan API dapat memiliki biaya dan memerlukan koneksi internet. Jangan memasukkan rahasia atau data sensitif.
+## Syarat/batasan
+- Browser/perangkat harus mendukung WebGPU. Kompatibilitas HP berbeda-beda.
+- Unduhan model pertama cukup besar (ratusan MB hingga sekitar 1 GB tergantung artefak), perlu internet dan ruang penyimpanan.
+- Model berjalan di browser; prompt tidak dikirim ke API chat eksternal. Berkas model diunduh dari CDN.
+- Jika WebGPU/memori tidak cukup, model gagal dimuat.
+- Model kecil dapat keliru dan tidak setara ChatGPT.
+- Belum ada pencarian web, pembuatan gambar, atau kendali aplikasi HP. Itu fitur lanjutan.
+- Jangan masukkan kata sandi atau data pribadi sensitif.
+- Periksa lisensi WebLLM dan Qwen sebelum distribusi publik/komersial.
