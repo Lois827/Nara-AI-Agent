@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="NARA — AI Agent pribadi yang berjalan di perangkatmu.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>NARA — Personal AI Agent</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2e;--panel2:#17243a;--line:#26364f;--txt:#edf4ff;--muted:#9eb0c9;--accent:#72d5d0;--accent2:#8baeff;--warn:#f4c879}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101d30);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.app{max-width:1050px;margin:auto;padding:16px;display:grid;grid-template-columns:245px 1fr;gap:14px;min-height:100vh}
+aside,.main{background:rgba(17,28,46,.94);border:1px solid var(--line);border-radius:20px}
+aside{padding:18px;display:flex;flex-direction:column;gap:16px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#72d5d0,#8baeff);display:grid;place-items:center;color:#102033;font-weight:900;font-size:20px}.brand h1{font-size:19px;margin:0}.brand small{color:var(--muted)}
+.nav{display:grid;gap:7px}.nav button,.secondary{background:transparent;border:1px solid transparent;color:var(--muted);padding:11px 12px;text-align:left;border-radius:11px;cursor:pointer;font:inherit}.nav button.active,.nav button:hover{background:var(--panel2);border-color:var(--line);color:var(--txt)}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:auto}.main{padding:18px;display:flex;flex-direction:column;min-height:calc(100vh - 32px)}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}.top h2{font-size:18px;margin:0}.pill{font-size:11px;border:1px solid #37665f;color:var(--accent);padding:5px 9px;border-radius:30px}
+.view{display:none;flex:1}.view.active{display:flex;flex-direction:column}.welcome{padding:28px 8px 18px}.welcome h2{font-size:27px;margin:0 0 8px}.welcome p{color:var(--muted);line-height:1.6;margin:0}.chatlog{flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:12px 2px;min-height:240px}.msg{max-width:88%;padding:12px 14px;border-radius:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.bot{background:var(--panel2);border:1px solid var(--line);align-self:flex-start}.user{background:#234b59;align-self:flex-end}.composer{border-top:1px solid var(--line);padding-top:13px}.compose-row{display:flex;gap:8px}.compose-row textarea{flex:1;resize:vertical;min-height:48px;max-height:150px;background:#0c1626;color:var(--txt);border:1px solid var(--line);border-radius:13px;padding:12px;font:inherit}.btn{border:0;border-radius:12px;padding:11px 15px;background:var(--accent);color:#102033;font-weight:700;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.alt{background:var(--panel2);border:1px solid var(--line);color:var(--txt)}.hint{font-size:12px;color:var(--muted);margin-top:8px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:15px}.card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}.card b{display:block;margin-bottom:6px}.card p{color:var(--muted);font-size:13px;line-height:1.5;margin:0}.section{padding:20px 2px}.section h3{margin:0 0 8px}.muted{color:var(--muted);line-height:1.55}.field{display:grid;gap:6px;margin:12px 0}.field input,.field textarea,.field select{width:100%;background:#0c1626;border:1px solid var(--line);color:var(--txt);border-radius:11px;padding:11px;font:inherit}.task{display:flex;align-items:flex-start;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}.task input{margin-top:4px}.task.done span{text-decoration:line-through;color:var(--muted)}.row{display:flex;gap:8px;flex-wrap:wrap}.small{font-size:12px;color:var(--muted)}.danger{color:#ffb2a8}.empty{color:var(--muted);padding:18px 0}
+@media(max-width:720px){.app{display:flex;flex-direction:column;padding:9px;gap:9px}aside{padding:12px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.note{display:none}.main{min-height:72vh;padding:13px}.welcome{padding-top:18px}.welcome h2{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="brand"><div class="logo">N</div><div><h1>NARA</h1><small>Personal AI Agent</small></div></div>
+ <div class="nav">
+  <button class="active" data-view="chat">✦ Percakapan</button>
+  <button data-view="tasks">▣ Tugas</button>
+  <button data-view="memory">◉ Memori</button>
+  <button data-view="settings">⚙ Pengaturan</button>
+ </div>
+ <div class="note">Versi 0.1 · berjalan di perangkat<br>Data disimpan di browser perangkat ini. Belum terhubung ke model AI cloud.</div>
+</aside>
+<main class="main">
+ <div class="top"><h2 id="pageTitle">Percakapan</h2><span class="pill">MODE LOKAL</span></div>
+ <section id="chat" class="view active">
+  <div class="welcome"><h2>Halo, saya NARA.</h2><p>Asisten pribadi versi awal. Saya bisa merapikan ide, membuat rencana, menyimpan catatan, dan mengelola daftar tugas. Coba tulis apa yang ingin kamu kerjakan.</p>
+   <div class="cards">
+    <div class="card"><b>Rencanakan sesuatu</b><p>Contoh: “Bantu saya membuat rencana belajar 5 hari.”</p></div>
+    <div class="card"><b>Buat daftar tugas</b><p>Contoh: “Tambahkan tugas belajar JavaScript.”</p></div>
+    <div class="card"><b>Simpan catatan</b><p>Contoh: “Ingat bahwa proyek saya bernama …”</p></div>
+   </div>
+  </div>
+  <div id="chatlog" class="chatlog"><div class="msg bot">NARA: Saya siap membantu. Untuk saat ini kemampuan berpikir saya masih berbasis aturan lokal, bukan model bahasa besar seperti ChatGPT.</div></div>
+  <div class="composer"><div class="compose-row"><textarea id="prompt" placeholder="Ketik pesan untuk NARA…"></textarea><button class="btn" id="send">Kirim</button></div><div class="row" style="margin-top:8px"><button class="btn alt" id="voice">🎙 Bicara</button><button class="btn alt" id="clearChat">Hapus percakapan</button></div><div class="hint">Jangan masukkan kata sandi, data keuangan, atau informasi pribadi yang sangat sensitif.</div></div>
+ </section>
+ <section id="tasks" class="view">
+  <div class="section"><h3>Daftar tugas</h3><p class="muted">Tambahkan pekerjaan yang ingin kamu selesaikan. Centang setelah selesai.</p>
+   <div class="compose-row"><input id="taskInput" style="flex:1;min-width:0;background:#0c1626;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px" placeholder="Tulis tugas baru…"><button class="btn" id="addTask">Tambah</button></div>
+   <div id="taskList"></div>
+  </div>
+ </section>
+ <section id="memory" class="view">
+  <div class="section"><h3>Memori lokal</h3><p class="muted">Catatan yang kamu simpan hanya berada di penyimpanan browser perangkat ini.</p>
+   <div class="field"><label for="memoryInput">Catatan baru</label><textarea id="memoryInput" rows="3" placeholder="Contoh: Saya sedang belajar membuat aplikasi AI."></textarea></div>
+   <button class="btn" id="saveMemory">Simpan memori</button><div id="memoryList" style="margin-top:14px"></div>
+  </div>
+ </section>
+ <section id="settings" class="view">
+  <div class="section"><h3>Pengaturan NARA</h3>
+   <div class="field"><label>Nama asisten</label><input id="assistantName" value="NARA"></div>
+   <div class="field"><label>Gaya komunikasi</label><select id="style"><option>Ramah, sederhana, sabar, dan edukatif</option><option>Profesional, ramah, logis, dan bijaksana</option><option>Cerdas, tegas, kritis, dan analitis</option></select></div>
+   <div class="row"><button class="btn" id="saveSettings">Simpan pengaturan</button><button class="btn alt" id="exportData">Ekspor data</button><button class="btn alt" id="install" hidden>Pasang aplikasi</button></div>
+   <div class="card" style="margin-top:16px"><b>Batas kemampuan versi ini</b><p>NARA versi 0.1 belum dapat melakukan pencarian web langsung, menghasilkan gambar, mengirim pesan, mengakses aplikasi lain, atau menjawab pengetahuan umum seperti ChatGPT. Fitur tersebut memerlukan integrasi layanan/model tambahan, izin perangkat, dan kemungkinan koneksi internet. Tindakan eksternal harus meminta persetujuanmu.</p></div>
+   <div class="card" style="margin-top:10px"><b>Privasi</b><p>Data disimpan secara lokal di browser. Menghapus data situs/browser dapat menghapus memori dan tugas. Ekspor data secara berkala sebagai cadangan.</p></div>
+  </div>
+ </section>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('nara_'+k))??d}catch{return d}};
+const save=(k,v)=>localStorage.setItem('nara_'+k,JSON.stringify(v));
+let tasks=load('tasks',[]), memories=load('memories',[]), messages=load('messages',[]);
+let settings=load('settings',{name:'NARA',style:'Ramah, sederhana, sabar, dan edukatif'});
+$('assistantName').value=settings.name;$('style').value=settings.style;
+function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));$('pageTitle').textContent={chat:'Percakapan',tasks:'Daftar Tugas',memory:'Memori Lokal',settings:'Pengaturan'}[id]}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+function addMsg(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;$('chatlog').appendChild(d);$('chatlog').scrollTop=$('chatlog').scrollHeight}
+function renderChat(){messages.forEach(m=>addMsg(m.text,m.who))}
+function reply(text){messages.push({text,who:'bot'});save('messages',messages);addMsg(text,'bot')}
+function makePlan(topic){return `Berikut kerangka awal untuk: ${topic}\n\n1. Tentukan hasil akhir yang ingin dicapai.\n2. Pecah pekerjaan menjadi tugas kecil.\n3. Kerjakan tugas paling penting terlebih dahulu.\n4. Periksa hasilnya.\n5. Catat apa yang perlu diperbaiki.\n\nSaya belum menjalankan tindakan di luar aplikasi. Kamu tetap memegang keputusan.`}
+function handle(text){
+ const t=text.trim(), low=t.toLowerCase();if(!t)return;
+ messages.push({text:t,who:'user'});save('messages',messages);addMsg(t,'user');
+ let r;
+ if(/^(hai|halo|hello|hi|selamat)/i.test(low))r=`Halo! Saya ${settings.name}, asisten pribadimu. Apa yang ingin kamu kerjakan hari ini?`;
+ else if(/tambah tugas|buat tugas|ingatkan tugas/.test(low)){let item=t.replace(/.*?(tambah tugas|buat tugas|ingatkan tugas)\s*/i,'').trim();if(item){tasks.push({id:Date.now(),text:item,done:false});save('tasks',tasks);renderTasks();r=`Tugas “${item}” sudah ditambahkan ke daftar tugas lokal.`}else r='Tuliskan tugas setelah perintah. Contoh: Tambah tugas belajar HTML.'}
+ else if(/ingat bahwa|simpan catatan|catat bahwa/.test(low)){let item=t.replace(/.*?(ingat bahwa|simpan catatan|catat bahwa)\s*/i,'').trim();if(item){memories.push({id:Date.now(),text:item});save('memories',memories);renderMemories();r='Catatan sudah disimpan di memori lokal NARA.'}else r='Tuliskan catatan yang ingin disimpan.'}
+ else if(/rencana|rencanakan|plan/.test(low))r=makePlan(t);
+ else if(/siapa kamu|tentang kamu|namamu/.test(low))r=`Saya ${settings.name}, AI Agent pribadi versi awal. Saya dirancang untuk membantumu merencanakan pekerjaan, mengelola tugas, dan menyimpan catatan.`;
+ else if(/fitur|kemampuan|bisa apa/.test(low))r='Saat ini saya bisa membantu menyusun rencana sederhana, menambahkan tugas melalui perintah, menyimpan catatan, dan mengelola memori lokal. Saya belum memiliki model bahasa besar atau akses internet.';
+ else if(/terima kasih|makasih/.test(low))r='Sama-sama. Senang bisa membantu. Apa langkah berikutnya yang ingin kamu kerjakan?';
+ else r=`Saya menangkap permintaanmu: “${t}”.\n\nSebagai NARA versi awal, saya belum memiliki model bahasa besar untuk memahami dan menjawab semua topik. Kamu bisa meminta saya membuat rencana, atau gunakan menu Tugas dan Memori. Pada tahap berikutnya, kita dapat menghubungkan model AI yang sesuai dengan batas biaya dan privasimu.`;
+ reply(r);
+}
+$('send').onclick=()=>{handle($('prompt').value);$('prompt').value='';$('prompt').focus()};
+$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('send').click()}});
+$('clearChat').onclick=()=>{if(confirm('Hapus seluruh percakapan lokal?')){messages=[];save('messages',messages);$('chatlog').innerHTML='';addMsg('Percakapan dibersihkan. Ada yang bisa saya bantu?','bot')}};
+function renderTasks(){$('taskList').innerHTML='';if(!tasks.length){$('taskList').innerHTML='<div class="empty">Belum ada tugas.</div>';return}tasks.forEach(t=>{const d=document.createElement('div');d.className='task'+(t.done?' done':'');const c=document.createElement('input');c.type='checkbox';c.checked=t.done;c.onchange=()=>{t.done=c.checked;save('tasks',tasks);renderTasks()};const s=document.createElement('span');s.textContent=t.text;s.style.flex='1';const x=document.createElement('button');x.className='secondary danger';x.textContent='Hapus';x.onclick=()=>{tasks=tasks.filter(a=>a.id!==t.id);save('tasks',tasks);renderTasks()};d.append(c,s,x);$('taskList').append(d)})}
+$('addTask').onclick=()=>{const v=$('taskInput').value.trim();if(v){tasks.push({id:Date.now(),text:v,done:false});save('tasks',tasks);$('taskInput').value='';renderTasks()}};
+function renderMemories(){$('memoryList').innerHTML='';if(!memories.length){$('memoryList').innerHTML='<div class="empty">Belum ada memori tersimpan.</div>';return}memories.forEach(m=>{const d=document.createElement('div');d.className='task';const s=document.createElement('span');s.textContent=m.text;s.style.flex='1';const x=document.createElement('button');x.className='secondary danger';x.textContent='Hapus';x.onclick=()=>{memories=memories.filter(a=>a.id!==m.id);save('memories',memories);renderMemories()};d.append(s,x);$('memoryList').append(d)})}
+$('saveMemory').onclick=()=>{const v=$('memoryInput').value.trim();if(v){memories.push({id:Date.now(),text:v});save('memories',memories);$('memoryInput').value='';renderMemories()}};
+$('saveSettings').onclick=()=>{settings={name:$('assistantName').value.trim()||'NARA',style:$('style').value};save('settings',settings);alert('Pengaturan disimpan.')};
+$('exportData').onclick=()=>{const data={tasks,memories,messages,settings,exportedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nara-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('voice').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Fitur suara belum didukung browser ini. Coba Chrome Android.');return}const rec=new SR();rec.lang='id-ID';rec.onresult=e=>$('prompt').value=e.results[0][0].transcript;rec.start()};
+let deferredPrompt;$('install').hidden=true;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('install').hidden=false});$('install').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('install').hidden=true}};
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+renderTasks();renderMemories();renderChat();
+</script>
+</body></html>
